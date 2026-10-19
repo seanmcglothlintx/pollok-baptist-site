@@ -89,7 +89,7 @@
         </div>
         <div class="footer-row__item">
           <h3>Location</h3>
-          <p>{{ site.location }}<br><a href="{{ site.mapLinkUrl }}" target="_blank" rel="noopener">Get directions</a></p>
+          <p>{{ site.physicalAddress.line1 }}<br>{{ site.physicalAddress.city }}, {{ site.physicalAddress.state }} {{ site.physicalAddress.zip }}<br><a href="{{ site.mapLinkUrl }}" target="_blank" rel="noopener">Get directions</a></p>
         </div>
         <div class="footer-row__item">
           <h3>Mailing address</h3>

@@ -8,6 +8,10 @@ description: Get in touch with Pollok Baptist Church. Address, phone, email, dir
 
   <ul class="contact-cards">
     <li class="contact-card">
+      <h3>Church address</h3>
+      <p>{{ site.physicalAddress.line1 }}<br>{{ site.physicalAddress.city }}, {{ site.physicalAddress.state }} {{ site.physicalAddress.zip }}</p>
+    </li>
+    <li class="contact-card">
       <h3>Mailing address</h3>
       <p>{{ site.mailingAddress.line1 }}<br>{{ site.mailingAddress.city }}, {{ site.mailingAddress.state }} {{ site.mailingAddress.zip }}</p>
     </li>

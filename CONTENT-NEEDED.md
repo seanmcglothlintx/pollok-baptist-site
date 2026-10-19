@@ -7,17 +7,18 @@ site had nothing real. Each item below maps to a spot in `src/_data/site.json` o
 
 - [ ] **Phone.** Old site shows both (936) 287-1033 and (936) 899-4590. Site currently uses 287-1033.
       Fix in `site.json` → `phone` and `phoneHref`.
-- [ ] **Email.** Old site shows both emily@pollokbaptist.org and keith@pollokbaptist.org. Site uses emily@.
-      Fix in `site.json` → `email`.
-- [ ] **Street address** for the map: 1053 Paul Townsend Rd, Pollok, TX 75969 (Sean, from
-      Google Maps, 2026-10-01). Not yet applied; fix in `site.json` → `location`,
-      `mapEmbedUrl`, `mapLinkUrl`.
+- [x] **Email.** office.pollokbaptist@gmail.com (Sean, 2026-10-19, after a successful contact-form
+      test on the live site). emily@ is retired and keith@ bounces. Set in `site.json` → `email`.
+- [x] **Street address** 1053 Paul Townsend Rd, Pollok, TX 75969 applied 2026-10-19:
+      `site.json` → `physicalAddress`, `location`, `mapEmbedUrl`, `mapLinkUrl`. Shown on the
+      Contact page, in the footer and behind every map link; PO Box 85 stays the mailing address.
 - [x] **Service times.** Sunday Worship 10:45 AM (Sean, 2026-09-30). Set in `site.json` → `serviceTimes`.
 
 ## About page
 
 - [ ] Church history
-- [ ] Pastor and staff (names, roles, photo optional)
+- [x] Pastor: Brad Pixley (Sean, 2026-10-19). Set in `site.json` → `pastor`; shown on the About page.
+- [ ] Other staff (names, roles, photo optional)
 - [ ] What we believe / affiliation (SBC directory lists the church)
 
 ## Photos
@@ -39,4 +40,5 @@ site had nothing real. Each item below maps to a spot in `src/_data/site.json` o
       (`announcements.publishedId` / `gid` in `site.json`). Columns
       `Title, Date, Body, ExpiresOn, Pinned`. Still to do: share edit access with the church office.
 - [ ] **Formspree** (or similar) form endpoint: `contactForm.formspreeId`.
-- [ ] **Social links** if the church has a Facebook page or YouTube channel.
+- [x] **Social links.** Facebook page is facebook.com/PollokChurch (Sean, 2026-10-19), set in
+      `site.json` → `facebookUrl`. No YouTube channel known.

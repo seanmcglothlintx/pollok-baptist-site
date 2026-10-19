@@ -187,10 +187,10 @@ describe("site build", () => {
     for (const url of EXPECTED_PAGES) {
       const html = pages.get(url);
       const icons = html.slice(html.indexOf('<ul class="icons">'), html.indexOf("</nav>"));
-      const facebook = icons.indexOf('href="https://www.facebook.com/pollokchurch"');
+      const facebook = icons.indexOf('href="https://www.facebook.com/PollokChurch"');
       expect(facebook, `${url} lacks the Facebook icon`).toBeGreaterThan(-1);
       expect(facebook, url).toBeLessThan(icons.indexOf('href="tel:'));
-      expect(icons, url).toMatch(/href="https:\/\/www\.facebook\.com\/pollokchurch"[^>]*class="icon brands fa-facebook-f"/);
+      expect(icons, url).toMatch(/href="https:\/\/www\.facebook\.com\/PollokChurch"[^>]*class="icon brands fa-facebook-f"/);
       expect(icons, url).toContain('<span class="label">Facebook</span>');
     }
   });
@@ -209,9 +209,44 @@ describe("site build", () => {
       const footer = html.slice(html.indexOf('id="footer"'), html.indexOf('id="copyright"'));
       expect(footer, url).toContain("10:45 AM");
       expect(footer, url).toContain("(936) 287-1033");
-      expect(footer, url).toContain("emily@pollokbaptist.org");
+      expect(footer, url).toContain("office.pollokbaptist@gmail.com");
+      expect(footer, url).toContain("1053 Paul Townsend Rd");
       expect(footer, url).toContain("PO Box 85");
     }
+  });
+
+  it("Given_EveryPage_When_Built_Then_RetiredEmailAddressesNeverAppear", () => {
+    // emily@ was replaced by the office Gmail on 2026-10-19; keith@ bounces.
+    for (const url of EXPECTED_PAGES) {
+      const html = pages.get(url);
+      expect(html, url).not.toContain("emily@");
+      expect(html, url).not.toContain("keith@");
+    }
+  });
+
+  it("Given_HomeAndContactPages_When_Built_Then_MapLinksUseTheStreetAddress", () => {
+    for (const url of ["/", "/contact/"]) {
+      expect(pages.get(url), url).toContain("1053+Paul+Townsend+Rd");
+      expect(pages.get(url), url).not.toContain("query=Pollok+Baptist+Church");
+    }
+    expect(pages.get("/contact/")).toMatch(/<iframe[^>]*src="[^"]*1053\+Paul\+Townsend\+Rd[^"]*"/);
+  });
+
+  it("Given_ContactPage_When_Built_Then_ShowsChurchAddressBeforeMailingAddress", () => {
+    const html = pages.get("/contact/");
+    const cards = html.slice(html.indexOf('class="contact-cards"'), html.indexOf("</ul>", html.indexOf('class="contact-cards"')));
+    expect(cards).toContain("<h3>Church address</h3>");
+    expect(cards).toContain("1053 Paul Townsend Rd");
+    expect(cards).toContain("<h3>Mailing address</h3>");
+    expect(cards.indexOf("1053 Paul Townsend Rd")).toBeLessThan(cards.indexOf("PO Box 85"));
+  });
+
+  it("Given_AboutPage_When_Built_Then_NamesThePastorAndTheOfficeContacts", () => {
+    const html = pages.get("/about/");
+    expect(html).toMatch(/<h2[^>]*>Our Pastor<\/h2>/);
+    expect(html).toContain("Brad Pixley");
+    expect(html).toContain("office.pollokbaptist@gmail.com");
+    expect(html).not.toContain("our pastor and staff");
   });
 
   it("Given_EveryPage_When_Built_Then_OurCssAndJsLinksCarryABuildVersion", () => {

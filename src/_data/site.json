@@ -5,20 +5,31 @@
   "url": "https://www.pollokbaptist.org",
   "timeZone": "America/Chicago",
 
+  "physicalAddress": {
+    "line1": "1053 Paul Townsend Rd",
+    "city": "Pollok",
+    "state": "TX",
+    "zip": "75969"
+  },
   "mailingAddress": {
     "line1": "PO Box 85",
     "city": "Pollok",
     "state": "TX",
     "zip": "75969"
   },
-  "location": "Highway 7 West, about a quarter mile west of Highway 69 North, Pollok, Texas",
-  "mapEmbedUrl": "https://www.google.com/maps?q=Pollok+Baptist+Church,+Pollok,+TX+75969&output=embed",
-  "mapLinkUrl": "https://www.google.com/maps/search/?api=1&query=Pollok+Baptist+Church+Pollok+TX+75969",
+  "location": "1053 Paul Townsend Rd, Pollok, TX 75969, on Highway 7 West about a quarter mile west of Highway 69 North",
+  "mapEmbedUrl": "https://www.google.com/maps?q=1053+Paul+Townsend+Rd,+Pollok,+TX+75969&output=embed",
+  "mapLinkUrl": "https://www.google.com/maps/search/?api=1&query=1053+Paul+Townsend+Rd+Pollok+TX+75969",
 
   "phone": "(936) 287-1033",
   "phoneHref": "tel:+19362871033",
-  "email": "emily@pollokbaptist.org",
-  "facebookUrl": "https://www.facebook.com/pollokchurch",
+  "email": "office.pollokbaptist@gmail.com",
+  "facebookUrl": "https://www.facebook.com/PollokChurch",
+
+  "pastor": {
+    "name": "Brad Pixley",
+    "title": "Pastor"
+  },
 
   "serviceTimes": [
     { "label": "Sunday Worship", "time": "10:45 AM" }
