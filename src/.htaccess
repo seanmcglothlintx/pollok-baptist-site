@@ -1,0 +1,8 @@
+# Apache settings for the cPanel hosting at pollokbaptist.org. GitHub Pages ignores this file.
+
+# Send every http:// request to https:// (the cPanel AutoSSL certificate covers the domain).
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule .* https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+ErrorDocument 404 /404.html

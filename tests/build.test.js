@@ -342,6 +342,19 @@ describe("built JavaScript files", () => {
     expect(js).toContain(`from "./format-date.js?v=${version}"`);
   });
 
+  // cPanel (Apache) hosting reads .htaccess from the site root; GitHub Pages ignores it.
+  it("Given_ABuild_When_Written_Then_HtaccessRedirectsHttpToHttps", () => {
+    const htaccess = readFileSync(join(out, ".htaccess"), "utf8");
+    expect(htaccess).toContain("RewriteEngine On");
+    expect(htaccess).toMatch(/RewriteCond %\{HTTPS\} !=on/);
+    expect(htaccess).toMatch(/RewriteRule .* https:\/\/%\{HTTP_HOST\}%\{REQUEST_URI\} \[L,R=301\]/);
+  });
+
+  it("Given_ABuild_When_Written_Then_HtaccessServesOurNotFoundPage", () => {
+    const htaccess = readFileSync(join(out, ".htaccess"), "utf8");
+    expect(htaccess).toContain("ErrorDocument 404 /404.html");
+  });
+
   it("Given_ABuild_When_SourceFilesChecked_Then_SourceImportsAreLeftUnversioned", () => {
     const src = readFileSync(fileURLToPath(new URL("../src/assets/js/site.js", import.meta.url)), "utf8");
     expect(src).not.toContain("?v=");

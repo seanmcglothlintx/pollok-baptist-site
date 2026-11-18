@@ -19,6 +19,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPlugin(HtmlBasePlugin);
 
   eleventyConfig.addPassthroughCopy("src/assets");
+  eleventyConfig.addPassthroughCopy({ "src/.htaccess": ".htaccess" });
   eleventyConfig.addPassthroughCopy({ "src/assets/images/logo-white.png": "favicon.png" });
 
   eleventyConfig.addGlobalData("buildYear", () => new Date().getFullYear());
