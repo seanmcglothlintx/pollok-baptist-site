@@ -496,3 +496,23 @@
     min-width: 9rem;
   }
 }
+
+/* History page: the marker photo is tall, so cap its width and centre it. */
+.marker-photo {
+  max-width: 30rem;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+}
+
+.marker-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.marker-photo figcaption {
+  font-size: 0.85rem;
+  font-style: italic;
+  margin-top: 0.75rem;
+}

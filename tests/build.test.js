@@ -6,8 +6,8 @@ import Eleventy from "@11ty/eleventy";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
-const EXPECTED_PAGES = ["/", "/about/", "/events/", "/announcements/", "/contact/", "/give/", "/404.html"];
-const NAV_LABELS = ["Home", "About", "Events", "Announcements", "Contact", "Give"];
+const EXPECTED_PAGES = ["/", "/about/", "/history/", "/events/", "/announcements/", "/contact/", "/give/", "/404.html"];
+const NAV_LABELS = ["Home", "About", "History", "Events", "Announcements", "Contact", "Give"];
 const PLACEHOLDERS = ["$address$", "$phone$", "$email$", "Click to edit", "twitterforreplacement", "Link caption"];
 
 function siteConfigOf(html) {
@@ -256,7 +256,7 @@ describe("site build", () => {
     expect(feature).not.toContain("welcomes visitors with open arms");
     expect(feature).toContain("1891");
     expect(feature).toContain("Warren Chapel");
-    expect(feature).toMatch(/href="\/about\/#history"/);
+    expect(feature).toMatch(/href="\/history\/"/);
   });
 
   it("Given_AboutPage_When_Built_Then_ShowsTheChurchMottoFromTheRoadSign", () => {
@@ -265,15 +265,29 @@ describe("site build", () => {
     expect(html.indexOf("ends of the earth")).toBeLessThan(html.indexOf("Our Mission</h2>"));
   });
 
-  it("Given_AboutPage_When_Built_Then_TellsTheHistoryFromTheHistoricalMarker", () => {
+  it("Given_AboutPage_When_Built_Then_HistoryHasMovedToItsOwnPage", () => {
     const html = pages.get("/about/");
-    expect(html).toMatch(/<h2[^>]*>Our History<\/h2>/);
-    expect(html).toContain("Warren Chapel Baptist Church");
-    expect(html).toContain("1891");
-    expect(html).toContain("1945");
-    expect(html).toContain("1932, 1955, and 1960");
-    expect(html).toContain("Texas Historical Commission");
+    expect(html).not.toMatch(/>Our History<\/h2>/);
+    expect(html).not.toContain("Warren Chapel");
     expect(html).not.toContain("our history, other staff");
+  });
+
+  it("Given_HistoryPage_When_Built_Then_ShowsTheMarkerPhotoThenAVerbatimTranscript", () => {
+    const html = pages.get("/history/");
+    expect(html).toMatch(/<h1>History<\/h1>/);
+    const img = html.match(/<img[^>]*history-marker\.jpg[^>]*>/);
+    expect(img, "marker photo").not.toBeNull();
+    expect(img[0]).toMatch(/alt="[^"]*Texas Historical Commission marker[^"]*"/);
+    const transcript =
+      "Founded as Warren Chapel Baptist Church in 1891, this congregation became known as Pollok " +
+      "Baptist Church in 1896. The first meeting place was shared by the Methodist and Presbyterian " +
+      "churches. Land acquired in 1906 by the Baptists was the site of the first church building. " +
+      "Early baptisms were performed in the Angelina River. Services were held once or twice monthly " +
+      "until 1945 when the first full-time pastor was called. Fire destroyed three church buildings " +
+      "in 1932, 1955, and 1960; the congregation rebuilt each time, and continues to serve the area.";
+    expect(html).toContain(transcript);
+    expect(html.indexOf("history-marker.jpg")).toBeLessThan(html.indexOf(transcript));
+    expect(html).toContain("(1996)");
   });
 
   it("Given_EveryPage_When_Built_Then_OurCssAndJsLinksCarryABuildVersion", () => {
