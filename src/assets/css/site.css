@@ -371,42 +371,6 @@
   border: 0;
 }
 
-/* ---------- Give: platform comparison ---------- */
-
-.giving-compare {
-  font-size: 0.85rem;
-}
-
-.giving-compare caption {
-  caption-side: top;
-  text-align: left;
-  color: var(--muted);
-  font-style: italic;
-  padding-bottom: 1rem;
-}
-
-/* Massively pads th differently from td; match them so labels line up with values. */
-.giving-compare th[scope="row"] {
-  padding: 0.75em;
-  white-space: nowrap;
-  vertical-align: top;
-}
-
-.giving-compare td {
-  vertical-align: top;
-}
-
-.giving-compare thead th:nth-child(2),
-.giving-compare tbody td:nth-child(2) {
-  background: rgba(24, 191, 239, 0.08);
-}
-
-.giving-compare tfoot td {
-  color: var(--muted);
-  font-size: 0.75rem;
-  text-align: left;
-}
-
 /* ---------- Footer: one compact row instead of Massively's two tall columns ---------- */
 
 #footer > section.footer-row {
@@ -486,15 +450,6 @@
     gap: 0.25rem;
   }
 
-  /* Phones scroll the table sideways; let row labels wrap so values get the room. */
-  .giving-compare th[scope="row"] {
-    white-space: normal;
-    min-width: 7rem;
-  }
-
-  .giving-compare td {
-    min-width: 9rem;
-  }
 }
 
 /* History page: the marker photo is tall, so cap its width and centre it. */

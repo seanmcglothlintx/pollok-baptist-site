@@ -84,27 +84,34 @@ describe("site build", () => {
     }
   });
 
-  it("Given_GivePage_When_Built_Then_GiveOnlineButtonSitsAboveTheTable", () => {
+  it("Given_GivePage_When_Built_Then_ShowsTheWaysToGiveWithoutTheOldComparisonOrEasyTithe", () => {
     const html = pages.get("/give/");
     const main = html.slice(html.indexOf('id="main"'), html.indexOf('id="footer"'));
-    const button = main.indexOf('href="https://app.easytithe.com/App/Giving/pollokbaptistchurch"');
-    expect(button).toBeGreaterThan(-1);
-    expect(main).toMatch(/href="https:\/\/app\.easytithe\.com\/App\/Giving\/pollokbaptistchurch"[^>]*>Give online</);
-    expect(button).toBeLessThan(main.indexOf("<table"));
+    expect(main).not.toContain("<table");
+    expect(html.toLowerCase()).not.toContain("easytithe");
+    for (const p of ["Zeffy", "Tithe.ly", "Givelify"]) expect(main, p).not.toContain(p);
+    expect(main).toMatch(/<h2[^>]*>Give online<\/h2>/);
+    expect(main).toContain("Stripe");
+    expect(main).toMatch(/<h2[^>]*>Give in person<\/h2>/);
+    expect(main).toContain("10:45 AM");
+    expect(main).toMatch(/<h2[^>]*>Give by mail<\/h2>/);
+    expect(main).toContain("payable to Pollok Baptist Church");
+    expect(main).toContain("PO Box 85");
+    expect(main).toContain("501(c)(3)");
   });
 
-  it("Given_GivePage_When_Built_Then_IsTheGivingPlatformComparisonTable", () => {
+  it("Given_GivePage_When_Built_Then_GiveOnlineButtonUsesTheStripeLinkOnlyWhenOneIsSet", () => {
+    const site = JSON.parse(readFileSync(fileURLToPath(new URL("../src/_data/site.json", import.meta.url)), "utf8"));
     const html = pages.get("/give/");
-    const main = html.slice(html.indexOf('id="main"'), html.indexOf('id="footer"'));
-    expect(main.match(/<table/g)?.length).toBe(1);
-    const head = main.slice(main.indexOf("<thead"), main.indexOf("</thead>"));
-    for (const platform of ["EasyTithe (current)", "Zeffy", "Tithe.ly", "Givelify"]) {
-      expect(head, platform).toContain(platform);
+    const url = site.giving.stripeUrl;
+    if (url) {
+      expect(url).toMatch(/^https:\/\/(buy|donate)\.stripe\.com\//);
+      expect(html).toContain(`href="${url}"`);
+      expect(html).toMatch(/>Give online<\/a>/);
+    } else {
+      expect(html).not.toMatch(/>Give online<\/a>/);
+      expect(html).toContain("Online giving link coming soon");
     }
-    for (const row of ["Monthly fee", "Card fee", "ACH fee", "Who pays", "Text giving", "Donor mobile app", "Rough yearly cost", "Admin rating", "Donor rating", "Common complaints"]) {
-      expect(main, row).toContain(`<th scope="row">${row}</th>`);
-    }
-    expect(main).not.toContain("Ways to give");
   });
 
   it("Given_EventsAndAnnouncementsPages_When_Built_Then_HaveMountPointsAndModuleScripts", () => {
@@ -263,6 +270,39 @@ describe("site build", () => {
     const html = pages.get("/about/");
     expect(html).toContain("To be God's Worshipers, to declare God's glory to the ends of the earth");
     expect(html.indexOf("ends of the earth")).toBeLessThan(html.indexOf("Our Mission</h2>"));
+  });
+
+  it("Given_HistoryPage_When_Built_Then_CemeteryMarkerFollowsTheChurchHistoryWithVerbatimTranscript", () => {
+    const html = pages.get("/history/");
+    expect(html).toMatch(/<h2[^>]*>Pollok Cemetery<\/h2>/);
+    const img = html.match(/<img[^>]*history-cemetery-marker\.jpg[^>]*>/);
+    expect(img, "cemetery marker photo").not.toBeNull();
+    expect(img[0]).toMatch(/alt="[^"]*Pollok Cemetery[^"]*"/);
+    const first = "Since the late 1800s, this cemetery has served the residents of the town of Pollok. Before the end " +
+      "of the 19th century, the Pollok community was established near a railroad. Here, Richard Blair built the " +
+      "settlement's first sawmill, setting Pollok's vital lumber industry in motion. By 1899, Bodan Lumber Company " +
+      "established itself in the area. The output of lumber increased, stimulating the area's economy. Louis " +
+      "Lipsitz, a local sawmill owner, donated land for the original cemetery plot and over the years, its size has " +
+      "increased due to generous land gifts.";
+    const second = "Pollok Cemetery became the final resting place for many of the area's original settlers. The " +
+      "first burial was in 1899 when a Dr. Warren buried a child, Fannie DeBenon, behind the community meeting " +
+      "house. Veteran graves are also present, denoting military service as early as World War I. A Woodmen of the " +
+      "World headstone also stands, serving not only as a memorial of the deceased, but also as a symbol of this " +
+      "community founded upon sawmills. The Pollok Cemetery Association, organized in 1950, maintains the cemetery.";
+    expect(html).toContain(first);
+    expect(html).toContain(second);
+    expect(html).toContain("Historic Texas Cemetery - 2005");
+    expect(html.indexOf("continues to serve the area.")).toBeLessThan(html.indexOf("history-cemetery-marker.jpg"));
+    expect(html.indexOf("history-cemetery-marker.jpg")).toBeLessThan(html.indexOf(first));
+    expect(html).toContain('href="https://atlas.thc.texas.gov/Details/5507013518"');
+    expect(html).toContain("Pollok Cemetery Association");
+  });
+
+  it("Given_HomePage_When_Built_Then_MentionsTheTwoHistoricalMarkers", () => {
+    const html = pages.get("/");
+    const feature = html.slice(html.indexOf('class="post featured"'), html.indexOf("</article>"));
+    expect(feature).toMatch(/two Texas Historical Commission markers/i);
+    expect(feature).toContain("Pollok Cemetery");
   });
 
   it("Given_AboutPage_When_Built_Then_HistoryHasMovedToItsOwnPage", () => {

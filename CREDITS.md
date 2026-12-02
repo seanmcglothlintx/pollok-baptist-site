@@ -7,6 +7,7 @@
 | `hero-church.jpg` | Home, Give, 404 | Pollok Baptist Church (photo of the church building) | Church's own |
 | `logo-white.png` | Every page | Pollok Baptist Church logo | Church's own (confirm it wasn't made with the old site builder's logo tool) |
 | `history-marker.jpg` | History | Texas Historical Commission marker at the church, photographed for the church 2026-12-01 (straightened, cropped, sharpened) | Church's own |
+| `history-cemetery-marker.jpg` | History | Pollok Cemetery Historic Texas Cemetery marker next to the church, photographed for the church 2026-12-01 (straightened, cropped, sharpened) | Church's own |
 | `events-fellowship-meal.jpg` | Events | Pollok Baptist Church fellowship meal, blurred for privacy | Church's own |
 | `about-bible-study.jpg` | About | Unsplash, photographer and link still to be recorded (source file `Bible Study unsplash.jpg`) | [Unsplash Licence](https://unsplash.com/license) |
 | `banner-come-as-you-are.jpg` | Home banner | Jon Tyson, https://unsplash.com/photos/8NGWDex9qUw (cropped) | [Unsplash Licence](https://unsplash.com/license) |
