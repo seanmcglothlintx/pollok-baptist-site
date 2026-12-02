@@ -16,7 +16,10 @@ site had nothing real. Each item below maps to a spot in `src/_data/site.json` o
 
 ## About page
 
-- [ ] Church history
+- [x] Church history, from the 1996 Texas Historical Commission marker at the church (Sean's
+      photos, 2026-12-01). Added to the About page as "Our History".
+- [x] Church motto, from the road sign: "To be God's Worshipers, to declare God's glory to the
+      ends of the earth." Shown at the top of the About page.
 - [x] Pastor: Brad Pixley (Sean, 2026-10-19). Set in `site.json` → `pastor`; shown on the About page.
 - [ ] Other staff (names, roles, photo optional)
 - [ ] What we believe / affiliation (SBC directory lists the church)
@@ -26,7 +29,8 @@ site had nothing real. Each item below maps to a spot in `src/_data/site.json` o
 - [x] Old site-builder AI images replaced (2026-10-09) with Unsplash photos and a blurred
       church fellowship-meal photo. Sources are in `CREDITS.md`.
 - [ ] More real photos of the sanctuary and congregation, to replace the Unsplash ones
-      over time.
+      over time. Building, sign and sanctuary photos were taken 2026-12-01 (not yet in the
+      repo); congregation photos are still needed.
 - [ ] Photographer and link for the Unsplash Bible-study photo (`about-bible-study.jpg`).
 - [ ] Church to confirm the logo is its own (not made with the old builder's logo tool).
 

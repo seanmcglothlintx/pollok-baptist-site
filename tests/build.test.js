@@ -249,6 +249,33 @@ describe("site build", () => {
     expect(html).not.toContain("our pastor and staff");
   });
 
+  it("Given_HomePage_When_Built_Then_FeatureTellsABriefHistoryInsteadOfTheScatteredCongregationText", () => {
+    const html = pages.get("/");
+    const feature = html.slice(html.indexOf('class="post featured"'), html.indexOf("</article>"));
+    expect(feature).not.toContain("scattered throughout");
+    expect(feature).not.toContain("welcomes visitors with open arms");
+    expect(feature).toContain("1891");
+    expect(feature).toContain("Warren Chapel");
+    expect(feature).toMatch(/href="\/about\/#history"/);
+  });
+
+  it("Given_AboutPage_When_Built_Then_ShowsTheChurchMottoFromTheRoadSign", () => {
+    const html = pages.get("/about/");
+    expect(html).toContain("To be God's Worshipers, to declare God's glory to the ends of the earth");
+    expect(html.indexOf("ends of the earth")).toBeLessThan(html.indexOf("Our Mission</h2>"));
+  });
+
+  it("Given_AboutPage_When_Built_Then_TellsTheHistoryFromTheHistoricalMarker", () => {
+    const html = pages.get("/about/");
+    expect(html).toMatch(/<h2[^>]*>Our History<\/h2>/);
+    expect(html).toContain("Warren Chapel Baptist Church");
+    expect(html).toContain("1891");
+    expect(html).toContain("1945");
+    expect(html).toContain("1932, 1955, and 1960");
+    expect(html).toContain("Texas Historical Commission");
+    expect(html).not.toContain("our history, other staff");
+  });
+
   it("Given_EveryPage_When_Built_Then_OurCssAndJsLinksCarryABuildVersion", () => {
     // Pages lets browsers cache files for 10 minutes; a per-build ?v= makes each
     // publish fetch fresh site.css / site.js instead of mixing new HTML with old CSS.
