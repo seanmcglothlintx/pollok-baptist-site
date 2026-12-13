@@ -32,7 +32,10 @@
   },
 
   "serviceTimes": [
-    { "label": "Sunday Worship", "time": "10:45 AM" }
+    { "label": "Sunday School", "time": "9:45 AM", "day": "Sunday" },
+    { "label": "Sunday Worship", "time": "10:45 AM", "day": "Sunday", "offering": true },
+    { "label": "Wednesday Bible Study", "time": "6:00 PM", "day": "Wednesday" },
+    { "label": "Wednesday Kids' Bible Club", "time": "6:00 PM", "day": "Wednesday" }
   ],
 
   "giving": {
@@ -51,6 +54,11 @@
     "publishedId": "2PACX-1vSt7Tnx1fpXbOo5XpTVmAWiLG_Hs8YdsUa2N8KLWAVts9T6_8qXn_tOPCDzs1knOozghsniWUgLHvO1",
     "gid": "960850324",
     "fixtureUrl": "/assets/data/announcements-fixture.csv"
+  },
+  "prayer": {
+    "source": "off",
+    "docId": "1MsE3lb0o5-gMI5BLig3VUquSoIWECcc-nuiDNAzB5AE",
+    "fixtureUrl": "/assets/data/prayer-fixture.txt"
   },
   "contactForm": {
     "formspreeId": "REPLACE_WITH_FORMSPREE_ID"

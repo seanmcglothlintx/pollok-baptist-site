@@ -1,0 +1,17 @@
+---
+layout: base.njk
+title: Prayer Wall
+description: Pray with Pollok Baptist Church. Our prayer list, the Tuesday Prayer Team, and how to send in a prayer request.
+---
+{% set post = { heading: "Prayer Wall", tagline: "Praying for one another" } %}
+{% include "post-header.njk" %}
+
+  <p>These are the people our church family is praying for this week. Our Prayer Team meets every Tuesday at 11:00 AM in the Conference Room, and anyone who wants to pray with us is welcome to join.</p>
+
+  <div id="prayer-list" class="data-mount" aria-live="polite">
+    <p class="data-message data-message--loading">Loading the prayer list&hellip;</p>
+  </div>
+
+  <h2>Send a prayer request</h2>
+  <p>On Sunday, fill out a prayer request card from the table in the foyer and place it in the offering plate. You can also email <a href="mailto:{{ site.email }}">{{ site.email }}</a> or call <a href="{{ site.phoneHref }}">{{ site.phone }}</a>. Your request will be added to our prayer list and prayed for at the Tuesday Prayer Meeting.</p>
+</section>

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { announcementsCsvUrl, calendarEventsUrl, withBase } from "../src/assets/js/lib/data-urls.js";
+import { announcementsCsvUrl, prayerDocUrl, calendarEventsUrl, withBase } from "../src/assets/js/lib/data-urls.js";
 
 describe("withBase", () => {
   it("Given_RootBase_When_Applied_Then_PathUnchanged", () => {
@@ -67,5 +67,25 @@ describe("calendarEventsUrl", () => {
   it("Given_LiveSourceMissingKeyOrId_When_Built_Then_Throws", () => {
     expect(() => calendarEventsUrl({ source: "live", calendarId: "", apiKey: "k" }, now)).toThrow(/calendarId/);
     expect(() => calendarEventsUrl({ source: "live", calendarId: "id", apiKey: "" }, now)).toThrow(/apiKey/);
+  });
+});
+
+const DOC_ID = "1MsE3lb0o5-gMI5BLig3VUquSoIWECcc-nuiDNAzB5AE";
+
+describe("prayerDocUrl", () => {
+  it("Given_OffSource_When_Built_Then_ReturnsNull", () => {
+    expect(prayerDocUrl({ source: "off", docId: DOC_ID })).toBeNull();
+  });
+
+  it("Given_FixtureSource_When_Built_Then_ReturnsFixturePath", () => {
+    expect(prayerDocUrl({ source: "fixture", fixtureUrl: "/assets/data/p.txt", docId: DOC_ID })).toBe("/assets/data/p.txt");
+  });
+
+  it("Given_LiveSource_When_Built_Then_ReadsTheGoogleDocAsPlainText", () => {
+    expect(prayerDocUrl({ source: "live", docId: DOC_ID })).toBe(`https://docs.google.com/document/d/${DOC_ID}/export?format=txt`);
+  });
+
+  it("Given_LiveSourceWithoutDocId_When_Built_Then_Throws", () => {
+    expect(() => prayerDocUrl({ source: "live", docId: "" })).toThrow(/docId/);
   });
 });

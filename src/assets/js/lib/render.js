@@ -3,6 +3,7 @@
 
 const EMPTY_EVENTS = "No upcoming events are scheduled right now. Check back soon.";
 const EMPTY_ANNOUNCEMENTS = "No announcements right now. Check back soon.";
+const EMPTY_PRAYER = "No prayer requests are listed right now.";
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -111,4 +112,23 @@ export function renderAnnouncements(container, items, options = {}) {
   for (const item of toShow) {
     container.appendChild(announcementElement(item));
   }
+}
+
+// items: [{ name, request }] from toPrayerRequests.
+export function renderPrayerRequests(container, items) {
+  clear(container);
+  if (!items || items.length === 0) {
+    renderMessage(container, EMPTY_PRAYER, "empty");
+    return;
+  }
+  const list = el("ul", "prayer-list");
+  for (const item of items) {
+    const li = el("li", "prayer");
+    li.appendChild(el("span", "prayer__name", item.name));
+    if (item.request) {
+      li.appendChild(el("span", "prayer__request", item.request));
+    }
+    list.appendChild(li);
+  }
+  container.appendChild(list);
 }

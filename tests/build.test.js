@@ -6,8 +6,8 @@ import Eleventy from "@11ty/eleventy";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
-const EXPECTED_PAGES = ["/", "/about/", "/history/", "/events/", "/announcements/", "/contact/", "/give/", "/404.html"];
-const NAV_LABELS = ["Home", "About", "History", "Events", "Announcements", "Contact", "Give"];
+const EXPECTED_PAGES = ["/", "/about/", "/history/", "/events/", "/announcements/", "/prayer/", "/contact/", "/give/", "/404.html"];
+const NAV_LABELS = ["Home", "About", "History", "Events", "Announcements", "Prayer", "Contact", "Give"];
 const PLACEHOLDERS = ["$address$", "$phone$", "$email$", "Click to edit", "twitterforreplacement", "Link caption"];
 
 function siteConfigOf(html) {
@@ -121,6 +121,23 @@ describe("site build", () => {
     expect(pages.get("/announcements/")).toContain('type="module"');
   });
 
+  it("Given_PrayerPage_When_Built_Then_HasMountPointModuleScriptAndHowToAddARequest", () => {
+    const html = pages.get("/prayer/");
+    const main = html.slice(html.indexOf('id="main"'), html.indexOf('id="footer"'));
+    expect(main).toMatch(/<h1[^>]*>.*Prayer Wall/s);
+    expect(main).toContain('id="prayer-list"');
+    expect(html).toContain('type="module"');
+    expect(main).toContain("Tuesday at 11:00 AM");
+    expect(main).toContain("prayer request card");
+    expect(main).toContain("mailto:office.pollokbaptist@gmail.com");
+  });
+
+  it("Given_SiteConfig_When_Built_Then_CarriesThePrayerFeedSwitch", () => {
+    const config = siteConfigOf(pages.get("/prayer/"));
+    expect(["off", "fixture", "live"]).toContain(config.prayer.source);
+    if (config.prayer.source === "live") expect(config.prayer.docId).toBeTruthy();
+  });
+
   it("Given_HomePage_When_Built_Then_OnlyRotatorIsTheComingUpEvents", () => {
     const html = pages.get("/");
     expect(html).not.toContain('id="notice-bar"');
@@ -142,6 +159,45 @@ describe("site build", () => {
       expect(html, url).not.toContain("Time to be confirmed");
       expect(html.toLowerCase(), url).not.toContain("evening worship");
     }
+  });
+
+  it("Given_WeeklySchedule_When_ContactPageBuilt_Then_ListsSundaySchoolWorshipAndWednesdayInOrder", () => {
+    const html = pages.get("/contact/");
+    const list = html.slice(html.indexOf('class="service-times"'), html.indexOf('class="map-embed"'));
+    const expected = [
+      "Sunday School</strong> &middot; 9:45 AM",
+      "Sunday Worship</strong> &middot; 10:45 AM",
+      "Wednesday Bible Study</strong> &middot; 6:00 PM",
+      "Wednesday Kids&#39; Bible Club</strong> &middot; 6:00 PM",
+    ];
+    const positions = expected.map((e) => list.indexOf(e));
+    for (const [i, pos] of positions.entries()) expect(pos, expected[i]).toBeGreaterThan(-1);
+    expect([...positions].sort((a, b) => a - b)).toEqual(positions);
+  });
+
+  it("Given_WeeklySchedule_When_EveryPageBuilt_Then_FooterShowsAllFourGatherings", () => {
+    for (const url of EXPECTED_PAGES) {
+      const html = pages.get(url);
+      const footer = html.slice(html.indexOf('id="footer"'), html.indexOf('id="copyright"'));
+      for (const t of ["Sunday School", "9:45 AM", "Sunday Worship", "10:45 AM", "Wednesday Bible Study", "6:00 PM", "Bible Club"]) {
+        expect(footer, `${url} ${t}`).toContain(t);
+      }
+    }
+  });
+
+  it("Given_WeeklySchedule_When_HomeBuilt_Then_IntroShowsOnlySundayGatherings", () => {
+    const html = pages.get("/");
+    const intro = html.slice(html.indexOf('id="intro"'), html.indexOf('id="header"'));
+    expect(intro).toContain("Sunday School &middot; 9:45 AM");
+    expect(intro).toContain("Sunday Worship &middot; 10:45 AM");
+    expect(intro).not.toContain("Wednesday");
+  });
+
+  it("Given_SundaySchoolListedFirst_When_GivePageBuilt_Then_InPersonGivingStillPointsToWorship", () => {
+    const html = pages.get("/give/");
+    const main = html.slice(html.indexOf('id="main"'), html.indexOf('id="footer"'));
+    expect(main).toContain("during Sunday Worship at 10:45 AM");
+    expect(main).not.toContain("during Sunday School");
   });
 
   it("Given_HomePage_When_Built_Then_IntroCarriesNameServiceTimeAndVisitCall", () => {

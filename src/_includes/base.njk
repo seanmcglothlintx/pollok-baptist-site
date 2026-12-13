@@ -21,7 +21,8 @@
     basePath: "/" | url,
     timeZone: site.timeZone,
     calendar: site.calendar,
-    announcements: site.announcements
+    announcements: site.announcements,
+    prayer: site.prayer
   } | dump | safe }}</script>
 </head>
 <body class="is-preload page--{{ page.fileSlug or 'home' }}">
@@ -34,7 +35,7 @@
       <h1>Pollok Baptist <br>Church</h1>
       <p>{{ site.tagline }}</p>
       <p class="intro__service">
-        {% for s in site.serviceTimes %}<span class="intro__service-item">{{ s.label }} &middot; {{ s.time }}</span>{% endfor %}
+        {% for s in site.serviceTimes %}{% if s.day == "Sunday" %}<span class="intro__service-item">{{ s.label }} &middot; {{ s.time }}</span>{% endif %}{% endfor %}
       </p>
       <ul class="actions">
         <li><a href="/contact/" class="button primary large">Plan your visit</a></li>
@@ -55,6 +56,7 @@
           { label: "History", href: "/history/" },
           { label: "Events", href: "/events/" },
           { label: "Announcements", href: "/announcements/" },
+          { label: "Prayer", href: "/prayer/" },
           { label: "Contact", href: "/contact/" }
         ] %}
         {% for item in navItems %}
@@ -85,8 +87,8 @@
     <footer id="footer">
       <section class="footer-row">
         <div class="footer-row__item">
-          <h3>Worship</h3>
-          <p>{% for s in site.serviceTimes %}{{ s.label }}<br>{{ s.time }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
+          <h3>Weekly services</h3>
+          <p>{% for s in site.serviceTimes %}{{ s.label }} <span class="nowrap">&middot; {{ s.time }}</span>{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
         </div>
         <div class="footer-row__item">
           <h3>Location</h3>

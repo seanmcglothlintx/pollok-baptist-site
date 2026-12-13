@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect, beforeEach } from "vitest";
-import { renderEventGroups, renderAnnouncements, renderMessage } from "../src/assets/js/lib/render.js";
+import { renderEventGroups, renderAnnouncements, renderPrayerRequests, renderMessage } from "../src/assets/js/lib/render.js";
 
 let container;
 beforeEach(() => {
@@ -103,5 +103,31 @@ describe("renderMessage", () => {
     const el = container.querySelector(".data-message");
     expect(el.classList.contains("data-message--error")).toBe(true);
     expect(el.textContent).toBe("Could not load events.");
+  });
+});
+
+describe("renderPrayerRequests", () => {
+  it("Given_NoRequests_When_Rendered_Then_ShowsEmptyState", () => {
+    renderPrayerRequests(container, []);
+    expect(container.querySelector(".data-message--empty").textContent).toContain("No prayer requests");
+  });
+
+  it("Given_Requests_When_Rendered_Then_ListItemPerPersonWithNameAndRequest", () => {
+    renderPrayerRequests(container, [
+      { name: "Jane Doe", request: "recovering from surgery" },
+      { name: "John Roe", request: "" },
+    ]);
+    const items = container.querySelectorAll("ul.prayer-list > li");
+    expect(items).toHaveLength(2);
+    expect(items[0].querySelector(".prayer__name").textContent).toBe("Jane Doe");
+    expect(items[0].querySelector(".prayer__request").textContent).toBe("recovering from surgery");
+    expect(items[1].querySelector(".prayer__request")).toBeNull();
+  });
+
+  it("Given_MarkupInSheetText_When_Rendered_Then_ShownAsTextNotHtml", () => {
+    renderPrayerRequests(container, [{ name: "<img src=x onerror=alert(1)>", request: "<b>hi</b>" }]);
+    expect(container.querySelector("img")).toBeNull();
+    expect(container.querySelector("b")).toBeNull();
+    expect(container.textContent).toContain("<b>hi</b>");
   });
 });

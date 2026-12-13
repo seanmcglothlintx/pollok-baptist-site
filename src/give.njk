@@ -17,7 +17,7 @@ description: Ways to give to Pollok Baptist Church - online through Stripe, in p
   {% endif %}
 
   <h2>Give in person</h2>
-  <p>You are welcome to give your offering during {{ site.serviceTimes[0].label }} at {{ site.serviceTimes[0].time }}.</p>
+  {% for s in site.serviceTimes %}{% if s.offering %}<p>You are welcome to give your offering during {{ s.label }} at {{ s.time }}.</p>{% endif %}{% endfor %}
 
   <h2>Give by mail</h2>
   <p>Make checks payable to Pollok Baptist Church and mail them to:</p>

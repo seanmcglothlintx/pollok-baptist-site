@@ -4,8 +4,9 @@
 import { toEventViewModels, groupByDate } from "./lib/calendar-model.js";
 import { csvToObjects } from "./lib/sheet-csv.js";
 import { toAnnouncements } from "./lib/announcements-model.js";
-import { renderEventGroups, renderAnnouncements, renderMessage } from "./lib/render.js";
-import { announcementsCsvUrl, calendarEventsUrl, withBase } from "./lib/data-urls.js";
+import { parsePrayerDoc } from "./lib/prayer-model.js";
+import { renderEventGroups, renderAnnouncements, renderPrayerRequests, renderMessage } from "./lib/render.js";
+import { announcementsCsvUrl, prayerDocUrl, calendarEventsUrl, withBase } from "./lib/data-urls.js";
 import { createRotator } from "./lib/rotator.js";
 
 function readConfig() {
@@ -118,6 +119,24 @@ async function fillAnnouncements(config, mount) {
   }
 }
 
+async function fillPrayer(config, mount) {
+  if (mount === null) {
+    return;
+  }
+  const url = config.prayer ? prayerDocUrl(config.prayer) : null;
+  if (url === null) {
+    renderMessage(mount, "Our online prayer list is coming soon.", "empty");
+    return;
+  }
+  try {
+    const text = await fetchText(withBase(url, config.basePath));
+    renderPrayerRequests(mount, parsePrayerDoc(text));
+  } catch (err) {
+    console.error("prayer list failed to load", err);
+    renderMessage(mount, "We could not load the prayer list right now. Please try again later.", "error");
+  }
+}
+
 function main() {
   const config = readConfig();
   if (config === null) {
@@ -125,6 +144,7 @@ function main() {
   }
   fillEvents(config, document.getElementById("events-list"), document.getElementById("home-events"));
   fillAnnouncements(config, document.getElementById("announcements-list"));
+  fillPrayer(config, document.getElementById("prayer-list"));
 }
 
 main();

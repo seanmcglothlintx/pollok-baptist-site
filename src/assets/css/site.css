@@ -25,6 +25,11 @@
   white-space: nowrap;
 }
 
+/* Keeps a service time on one line in the narrow footer column. */
+.nowrap {
+  white-space: nowrap;
+}
+
 #intro .intro__service {
   font-family: "Source Sans Pro", Helvetica, sans-serif;
   font-weight: 900;
@@ -309,6 +314,32 @@
   font-size: 0.8rem;
 }
 
+/* ---------- Prayer wall ---------- */
+
+.prayer-list {
+  list-style: none;
+  padding: 0;
+  columns: 2 22rem;
+  column-gap: 3rem;
+}
+
+.prayer {
+  break-inside: avoid;
+  padding: 0.6rem 0;
+  border-bottom: solid 1px var(--line);
+}
+
+.prayer__name {
+  display: block;
+  font-weight: 700;
+}
+
+.prayer__request {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
 /* ---------- Data states ---------- */
 
 .data-message {
@@ -377,7 +408,7 @@
   width: 100%;
   padding: 2.5rem 3rem;
   display: grid;
-  grid-template-columns: 1fr 1.6fr 1.1fr 0.8fr 1.5fr;
+  grid-template-columns: 1.7fr 1.1fr 1fr 0.6fr 1.5fr;
   gap: 2rem;
   border-left: 0;
 }
@@ -429,6 +460,7 @@
   }
 
   /* The email address is too long for half a phone screen. */
+  #footer > section.footer-row .footer-row__item:nth-child(1),
   #footer > section.footer-row .footer-row__item:nth-child(5) {
     grid-column: 1 / -1;
   }
