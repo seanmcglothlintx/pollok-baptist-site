@@ -56,7 +56,7 @@
     "fixtureUrl": "/assets/data/announcements-fixture.csv"
   },
   "prayer": {
-    "source": "off",
+    "source": "live",
     "docId": "1MsE3lb0o5-gMI5BLig3VUquSoIWECcc-nuiDNAzB5AE",
     "fixtureUrl": "/assets/data/prayer-fixture.txt"
   },
