@@ -124,6 +124,16 @@ describe("renderPrayerRequests", () => {
     expect(items[1].querySelector(".prayer__request")).toBeNull();
   });
 
+  it("Given_Requests_When_Rendered_Then_NameAndConditionReadAsOneLineWithADash", () => {
+    renderPrayerRequests(container, [
+      { name: "Jane Doe", request: "Toothache" },
+      { name: "John Roe", request: "" },
+    ]);
+    const items = container.querySelectorAll("ul.prayer-list > li");
+    expect(items[0].textContent).toBe("Jane Doe \u2013 Toothache");
+    expect(items[1].textContent).toBe("John Roe");
+  });
+
   it("Given_MarkupInSheetText_When_Rendered_Then_ShownAsTextNotHtml", () => {
     renderPrayerRequests(container, [{ name: "<img src=x onerror=alert(1)>", request: "<b>hi</b>" }]);
     expect(container.querySelector("img")).toBeNull();

@@ -126,6 +126,7 @@ export function renderPrayerRequests(container, items) {
     const li = el("li", "prayer");
     li.appendChild(el("span", "prayer__name", item.name));
     if (item.request) {
+      li.appendChild(el("span", "prayer__sep", " \u2013 "));
       li.appendChild(el("span", "prayer__request", item.request));
     }
     list.appendChild(li);

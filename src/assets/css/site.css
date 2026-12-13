@@ -316,28 +316,24 @@
 
 /* ---------- Prayer wall ---------- */
 
+/* One line per person, "Name – condition", like the bulletin's prayer list. */
 .prayer-list {
   list-style: none;
   padding: 0;
-  columns: 2 22rem;
-  column-gap: 3rem;
 }
 
 .prayer {
-  break-inside: avoid;
-  padding: 0.6rem 0;
+  padding: 0.5rem 0;
   border-bottom: solid 1px var(--line);
 }
 
 .prayer__name {
-  display: block;
   font-weight: 700;
 }
 
+.prayer__sep,
 .prayer__request {
-  display: block;
   color: var(--muted);
-  font-size: 0.9rem;
 }
 
 /* ---------- Data states ---------- */
