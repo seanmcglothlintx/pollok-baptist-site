@@ -40,7 +40,11 @@ function limitOf(mount) {
 
 async function loadEvents(config) {
   const realNow = new Date();
-  const text = await fetchText(withBase(calendarEventsUrl(config.calendar, realNow), config.basePath));
+  const url = calendarEventsUrl(config.calendar, realNow);
+  if (url === null) {
+    return [];
+  }
+  const text = await fetchText(withBase(url, config.basePath));
   const payload = JSON.parse(text);
   // Fixtures carry an "asOf" so the sample data never goes stale.
   let now = realNow;

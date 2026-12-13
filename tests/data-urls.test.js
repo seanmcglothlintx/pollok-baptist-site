@@ -50,6 +50,10 @@ describe("announcementsCsvUrl", () => {
 describe("calendarEventsUrl", () => {
   const now = new Date("2026-10-01T12:00:00Z");
 
+  it("Given_OffSource_When_Built_Then_ReturnsNull", () => {
+    expect(calendarEventsUrl({ source: "off", fixtureUrl: "/assets/data/c.json" }, now)).toBeNull();
+  });
+
   it("Given_FixtureSource_When_Built_Then_ReturnsFixturePath", () => {
     const url = calendarEventsUrl({ source: "fixture", fixtureUrl: "/assets/data/c.json" }, now);
     expect(url).toBe("/assets/data/c.json");

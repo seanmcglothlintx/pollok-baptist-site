@@ -43,7 +43,7 @@
   },
 
   "calendar": {
-    "source": "fixture",
+    "source": "off",
     "calendarId": "",
     "apiKey": "",
     "publicUrl": "",

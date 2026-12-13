@@ -132,6 +132,13 @@ describe("site build", () => {
     expect(main).toContain("mailto:office.pollokbaptist@gmail.com");
   });
 
+  it("Given_PublishedSite_When_Built_Then_NoFeedShowsSampleFixtureData", () => {
+    const config = siteConfigOf(pages.get("/"));
+    for (const feed of ["calendar", "announcements", "prayer"]) {
+      expect(config[feed].source, feed).not.toBe("fixture");
+    }
+  });
+
   it("Given_SiteConfig_When_Built_Then_CarriesThePrayerFeedSwitch", () => {
     const config = siteConfigOf(pages.get("/prayer/"));
     expect(["off", "fixture", "live"]).toContain(config.prayer.source);

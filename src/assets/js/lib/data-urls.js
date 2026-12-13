@@ -1,5 +1,6 @@
 // Builds the URLs the browser fetches for each data feed. Each feed has its own
-// `source`: "fixture" reads a local sample file, "live" reads Google.
+// `source`: "fixture" reads a local sample file (development only), "live" reads
+// Google, and "off" (calendar and prayer) fetches nothing.
 
 // Prefixes a root-relative path with the site's base path, so the site still works
 // when hosted under a subfolder (GitHub Pages project sites). Absolute and
@@ -47,7 +48,11 @@ export function prayerDocUrl(config) {
   return `https://docs.google.com/document/d/${encodeURIComponent(docId)}/export?format=txt`;
 }
 
+// "off" means no calendar is connected yet: no fetch, the pages show "no upcoming events".
 export function calendarEventsUrl(config, now) {
+  if (config.source === "off") {
+    return null;
+  }
   if (config.source === "fixture") {
     return config.fixtureUrl;
   }
